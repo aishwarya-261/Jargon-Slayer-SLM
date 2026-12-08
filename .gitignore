@@ -1,0 +1,33 @@
+# Python dependencies
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Hugging Face / model caches (never commit large base model weights)
+.cache/
+huggingface/
+hub/
+*.bin
+*.safetensors.index.json
+checkpoints/
+outputs/
+wandb/
+logs/
+
+# Note: LoRA adapter files in adapter/ ARE small (~10-40 MB) and intended to be committed,
+# except optimizer/checkpoint intermediate states inside adapter/checkpoint-*/
+adapter/checkpoint-*/
+adapter/**/optimizer.pt
+adapter/**/scheduler.pt
+adapter/**/rng_state*.pth
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
+.vscode/
+.idea/

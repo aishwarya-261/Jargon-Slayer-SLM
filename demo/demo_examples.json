@@ -1,0 +1,62 @@
+[
+  {
+    "id": "DEMO_01",
+    "text": "bhai 500m poly cotton blue chahiye kal tak, rate kya hai?",
+    "note": "Assignment anchor example: multi-intent (requirement + rate query -> price_check)"
+  },
+  {
+    "id": "DEMO_02",
+    "text": "urgent h bhai 250 mtr rayn blak aaj shaam ki gadi me bhejo",
+    "note": "Typos (rayn, blak) + abbreviation (mtr, h) + order"
+  },
+  {
+    "id": "DEMO_03",
+    "text": "kya aapke paas 30 thaan khadi safed ready stock me mil jayega?",
+    "note": "Hindi in Latin letters + thaan->rolls + safed->white + availability_check"
+  },
+  {
+    "id": "DEMO_04",
+    "text": "georgett marun ka wholesale rate batana, qty abhi fix nhi h",
+    "note": "Missing quantity/unit (null) + typos + price_check"
+  },
+  {
+    "id": "DEMO_05",
+    "text": "85 kilo cotton hosiery book kar do transport Bhiwandi",
+    "note": "Missing color (null) + kilo->kg + order"
+  },
+  {
+    "id": "DEMO_06",
+    "text": "pls check 150 pcs denim jacket fabric indigo avbl hai kya?",
+    "note": "Abbreviations (pls, pcs, avbl) + availability_check"
+  },
+  {
+    "id": "DEMO_07",
+    "text": "bhai pichle hafte ka GST bill aur transport bilty whatsapp kar do",
+    "note": "Non-order billing/logistics query -> other with all entity fields null"
+  },
+  {
+    "id": "DEMO_08",
+    "text": "linen off white 400 metres chahye par pehle best bhav bhejo",
+    "note": "Multi-intent precedence (chahye + bhav -> price_check) + metres->m"
+  },
+  {
+    "id": "DEMO_09",
+    "text": "12.5 kg lycra sky blue sample order bhejwa dena",
+    "note": "Decimal quantity + order"
+  },
+  {
+    "id": "DEMO_10",
+    "text": "chiffon gulabi 60 pis stock me pada h kya abhi?",
+    "note": "Hindi color (gulabi->pink) + typo unit (pis->pieces) + availability_check"
+  },
+  {
+    "id": "DEMO_11",
+    "text": "poplin wite 1000 mitar confirm order h kal dispatch krna",
+    "note": "Typos (wite, mitar, krna) + order"
+  },
+  {
+    "id": "DEMO_12",
+    "text": "satin silk navy blue ka swatch folder mil sakta h kya?",
+    "note": "Sample swatch request -> other"
+  }
+]

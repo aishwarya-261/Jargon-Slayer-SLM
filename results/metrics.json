@@ -1,0 +1,447 @@
+{
+  "base_model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "decoding_config": {
+    "max_new_tokens": 160,
+    "do_sample": false,
+    "repetition_penalty": 1.0
+  },
+  "test_count": 20,
+  "base_model": {
+    "total_test_examples": 20,
+    "exact_match_count": 0,
+    "exact_match_accuracy": 0.0,
+    "lenient_fenced_exact_match_accuracy": 40.0,
+    "valid_json_rate": 0.0,
+    "schema_valid_rate": 0.0,
+    "field_accuracy": {
+      "item": 0.0,
+      "quantity": 0.0,
+      "unit": 0.0,
+      "color": 0.0,
+      "intent": 0.0
+    }
+  },
+  "finetuned_model": {
+    "total_test_examples": 20,
+    "exact_match_count": 16,
+    "exact_match_accuracy": 80.0,
+    "lenient_fenced_exact_match_accuracy": 80.0,
+    "valid_json_rate": 100.0,
+    "schema_valid_rate": 100.0,
+    "field_accuracy": {
+      "item": 100.0,
+      "quantity": 100.0,
+      "unit": 100.0,
+      "color": 100.0,
+      "intent": 80.0
+    }
+  },
+  "delta": {
+    "exact_match_accuracy": 80.0,
+    "valid_json_rate": 100.0,
+    "field_accuracy": {
+      "item": 100.0,
+      "quantity": 100.0,
+      "unit": 100.0,
+      "color": 100.0,
+      "intent": 80.0
+    }
+  },
+  "failure_cases": [
+    {
+      "id": "TEST_006",
+      "original_input": "cambric grey mil skta h kya 400 metres?",
+      "expected_json": {
+        "item": "cambric",
+        "quantity": 400,
+        "unit": "m",
+        "color": "grey",
+        "intent": "availability_check"
+      },
+      "base_model_output": {
+        "item": "cambric",
+        "quantity": 400,
+        "unit": "m",
+        "color": "grey",
+        "intent": "order"
+      },
+      "base_raw_output": "```json\n{\n  \"item\": \"cambric\",\n  \"quantity\": 400,\n  \"unit\": \"m\",\n  \"color\": \"grey\",\n  \"intent\": \"order\"\n}\n```",
+      "finetuned_model_output": {
+        "item": "cambric",
+        "quantity": 400,
+        "unit": "m",
+        "color": "grey",
+        "intent": "price_check"
+      },
+      "finetuned_raw_output": "{\"item\": \"cambric\", \"quantity\": 400, \"unit\": \"m\", \"color\": \"grey\", \"intent\": \"price_check\"}",
+      "finetuned_exact_match": false,
+      "base_exact_match": false,
+      "error_explanation": "Mismatched field(s) -> intent: predicted 'price_check' vs expected 'availability_check'.",
+      "possible_improvement": "Augment multi-intent and complaint/other examples to sharpen primary-intent boundaries."
+    },
+    {
+      "id": "TEST_008",
+      "original_input": "18 rolls cotton twill olive green pack karwaiye bill ke sath",
+      "expected_json": {
+        "item": "cotton twill",
+        "quantity": 18,
+        "unit": "rolls",
+        "color": "olive green",
+        "intent": "order"
+      },
+      "base_model_output": {
+        "item": "cotton twill",
+        "quantity": 18,
+        "unit": "rolls",
+        "color": "olive green",
+        "intent": "order"
+      },
+      "base_raw_output": "```json\n{\n  \"item\": \"cotton twill\",\n  \"quantity\": 18,\n  \"unit\": \"rolls\",\n  \"color\": \"olive green\",\n  \"intent\": \"order\"\n}\n```",
+      "finetuned_model_output": {
+        "item": "cotton twill",
+        "quantity": 18,
+        "unit": "rolls",
+        "color": "olive green",
+        "intent": "availability_check"
+      },
+      "finetuned_raw_output": "{\"item\": \"cotton twill\", \"quantity\": 18, \"unit\": \"rolls\", \"color\": \"olive green\", \"intent\": \"availability_check\"}",
+      "finetuned_exact_match": false,
+      "base_exact_match": false,
+      "error_explanation": "Mismatched field(s) -> intent: predicted 'availability_check' vs expected 'order'.",
+      "possible_improvement": "Augment multi-intent and complaint/other examples to sharpen primary-intent boundaries."
+    },
+    {
+      "id": "TEST_015",
+      "original_input": "terry cotton 500 meter chahiye, color koi bhi chalega",
+      "expected_json": {
+        "item": "terry cotton",
+        "quantity": 500,
+        "unit": "m",
+        "color": null,
+        "intent": "order"
+      },
+      "base_model_output": {
+        "item": "cotton",
+        "quantity": 500,
+        "unit": "m",
+        "color": null,
+        "intent": "order"
+      },
+      "base_raw_output": "```json\n{\n  \"item\": \"cotton\",\n  \"quantity\": 500,\n  \"unit\": \"m\",\n  \"color\": null,\n  \"intent\": \"order\"\n}\n```",
+      "finetuned_model_output": {
+        "item": "terry cotton",
+        "quantity": 500,
+        "unit": "m",
+        "color": null,
+        "intent": "price_check"
+      },
+      "finetuned_raw_output": "{\"item\": \"terry cotton\", \"quantity\": 500, \"unit\": \"m\", \"color\": null, \"intent\": \"price_check\"}",
+      "finetuned_exact_match": false,
+      "base_exact_match": false,
+      "error_explanation": "Mismatched field(s) -> intent: predicted 'price_check' vs expected 'order'.",
+      "possible_improvement": "Augment multi-intent and complaint/other examples to sharpen primary-intent boundaries."
+    }
+  ],
+  "per_example_comparison": [
+    {
+      "id": "TEST_001",
+      "text": "bhaiji 350 mitar polly coton navy blue kal dispatch karwa do",
+      "expected": {
+        "item": "poly cotton",
+        "quantity": 350,
+        "unit": "m",
+        "color": "navy blue",
+        "intent": "order"
+      },
+      "base_exact_match": false,
+      "finetuned_exact_match": true,
+      "base_raw": "```json\n{\n  \"item\": \"polly coton\",\n  \"quantity\": 350,\n  \"unit\": \"pieces\",\n  \"color\": \"navy blue\",\n  \"intent\": \"order\"\n}\n```",
+      "finetuned_raw": "{\"item\": \"poly cotton\", \"quantity\": 350, \"unit\": \"m\", \"color\": \"navy blue\", \"intent\": \"order\"}"
+    },
+    {
+      "id": "TEST_002",
+      "text": "ek baat puchni thi, rayon black 600 mtr lena ho to kya bhav padega?",
+      "expected": {
+        "item": "rayon",
+        "quantity": 600,
+        "unit": "m",
+        "color": "black",
+        "intent": "price_check"
+      },
+      "base_exact_match": false,
+      "finetuned_exact_match": true,
+      "base_raw": "```json\n{\n  \"item\": \"rayon\",\n  \"quantity\": 600,\n  \"unit\": \"m\",\n  \"color\": \"black\",\n  \"intent\": \"order\"\n}\n```",
+      "finetuned_raw": "{\"item\": \"rayon\", \"quantity\": 600, \"unit\": \"m\", \"color\": \"black\", \"intent\": \"price_check\"}"
+    },
+    {
+      "id": "TEST_003",
+      "text": "check karke batana 25 thaan linen off white godown me hai ya khatam?",
+      "expected": {
+        "item": "linen",
+        "quantity": 25,
+        "unit": "rolls",
+        "color": "off white",
+        "intent": "availability_check"
+      },
+      "base_exact_match": false,
+      "finetuned_exact_match": true,
+      "base_raw": "```json\n{\n  \"item\": \"linen\",\n  \"quantity\": 25,\n  \"unit\": \"thaan\",\n  \"color\": \"off white\",\n  \"intent\": \"availability_check\"\n}\n```",
+      "finetuned_raw": "{\"item\": \"linen\", \"quantity\": 25, \"unit\": \"rolls\", \"color\": \"off white\", \"intent\": \"availability_check\"}"
+    },
+    {
+      "id": "TEST_004",
+      "text": "urgent h sir: 95 kgs denm indigo blue aaj sham bhejo",
+      "expected": {
+        "item": "denim",
+        "quantity": 95,
+        "unit": "kg",
+        "color": "indigo blue",
+        "intent": "order"
+      },
+      "base_exact_match": false,
+      "finetuned_exact_match": true,
+      "base_raw": "```json\n{\n  \"item\": \"denim\",\n  \"quantity\": 95.0,\n  \"unit\": \"kg\",\n  \"color\": \"indigo\",\n  \"intent\": \"order\"\n}\n```",
+      "finetuned_raw": "{\"item\": \"denim\", \"quantity\": 95, \"unit\": \"kg\", \"color\": \"indigo blue\", \"intent\": \"order\"}"
+    },
+    {
+      "id": "TEST_005",
+      "text": "georgett marun 120 pice ka rate kya lagaoge bhai?",
+      "expected": {
+        "item": "georgette",
+        "quantity": 120,
+        "unit": "pieces",
+        "color": "maroon",
+        "intent": "price_check"
+      },
+      "base_exact_match": false,
+      "finetuned_exact_match": true,
+      "base_raw": "```json\n{\n  \"item\": \"georgett\",\n  \"quantity\": 120,\n  \"unit\": \"pieces\",\n  \"color\": null,\n  \"intent\": \"price_check\"\n}\n```",
+      "finetuned_raw": "{\"item\": \"georgette\", \"quantity\": 120, \"unit\": \"pieces\", \"color\": \"maroon\", \"intent\": \"price_check\"}"
+    },
+    {
+      "id": "TEST_006",
+      "text": "cambric grey mil skta h kya 400 metres?",
+      "expected": {
+        "item": "cambric",
+        "quantity": 400,
+        "unit": "m",
+        "color": "grey",
+        "intent": "availability_check"
+      },
+      "base_exact_match": false,
+      "finetuned_exact_match": false,
+      "base_raw": "```json\n{\n  \"item\": \"cambric\",\n  \"quantity\": 400,\n  \"unit\": \"m\",\n  \"color\": \"grey\",\n  \"intent\": \"order\"\n}\n```",
+      "finetuned_raw": "{\"item\": \"cambric\", \"quantity\": 400, \"unit\": \"m\", \"color\": \"grey\", \"intent\": \"price_check\"}"
+    },
+    {
+      "id": "TEST_007",
+      "text": "namaste sir, shop ka naya visiting card aur catalogue bhejna",
+      "expected": {
+        "item": null,
+        "quantity": null,
+        "unit": null,
+        "color": null,
+        "intent": "other"
+      },
+      "base_exact_match": false,
+      "finetuned_exact_match": true,
+      "base_raw": "```json\n{\n  \"item\": \"catalogue\",\n  \"quantity\": null,\n  \"unit\": null,\n  \"color\": null,\n  \"intent\": \"other\",\n  \"item\": \"visiting card\"\n}\n```",
+      "finetuned_raw": "{\"item\": null, \"quantity\": null, \"unit\": null, \"color\": null, \"intent\": \"other\"}"
+    },
+    {
+      "id": "TEST_008",
+      "text": "18 rolls cotton twill olive green pack karwaiye bill ke sath",
+      "expected": {
+        "item": "cotton twill",
+        "quantity": 18,
+        "unit": "rolls",
+        "color": "olive green",
+        "intent": "order"
+      },
+      "base_exact_match": false,
+      "finetuned_exact_match": false,
+      "base_raw": "```json\n{\n  \"item\": \"cotton twill\",\n  \"quantity\": 18,\n  \"unit\": \"rolls\",\n  \"color\": \"olive green\",\n  \"intent\": \"order\"\n}\n```",
+      "finetuned_raw": "{\"item\": \"cotton twill\", \"quantity\": 18, \"unit\": \"rolls\", \"color\": \"olive green\", \"intent\": \"availability_check\"}"
+    },
+    {
+      "id": "TEST_009",
+      "text": "viscose mustard chahye 220m, abhi kya rate chal rha h?",
+      "expected": {
+        "item": "viscose",
+        "quantity": 220,
+        "unit": "m",
+        "color": "mustard",
+        "intent": "price_check"
+      },
+      "base_exact_match": false,
+      "finetuned_exact_match": true,
+      "base_raw": "```json\n{\n  \"item\": \"viscose\",\n  \"quantity\": 220,\n  \"unit\": \"m\",\n  \"color\": \"mustard\",\n  \"intent\": \"price_check\"\n}\n```",
+      "finetuned_raw": "{\"item\": \"viscose\", \"quantity\": 220, \"unit\": \"m\", \"color\": \"mustard\", \"intent\": \"price_check\"}"
+    },
+    {
+      "id": "TEST_010",
+      "text": "khadi natural cream 15 kilo ready hai kya dispatch k liye?",
+      "expected": {
+        "item": "khadi",
+        "quantity": 15,
+        "unit": "kg",
+        "color": "cream",
+        "intent": "availability_check"
+      },
+      "base_exact_match": false,
+      "finetuned_exact_match": true,
+      "base_raw": "```json\n{\n  \"item\": \"khadi\",\n  \"quantity\": 15,\n  \"unit\": \"kg\",\n  \"color\": null,\n  \"intent\": \"order\"\n}\n```",
+      "finetuned_raw": "{\"item\": \"khadi\", \"quantity\": 15, \"unit\": \"kg\", \"color\": \"cream\", \"intent\": \"availability_check\"}"
+    },
+    {
+      "id": "TEST_011",
+      "text": "bhai poplin wite 800m likh lo mera order",
+      "expected": {
+        "item": "poplin",
+        "quantity": 800,
+        "unit": "m",
+        "color": "white",
+        "intent": "order"
+      },
+      "base_exact_match": false,
+      "finetuned_exact_match": true,
+      "base_raw": "```json\n{\n  \"item\": \"poplin\",\n  \"quantity\": 800,\n  \"unit\": \"m\",\n  \"color\": \"white\",\n  \"intent\": \"order\"\n}\n```",
+      "finetuned_raw": "{\"item\": \"poplin\", \"quantity\": 800, \"unit\": \"m\", \"color\": \"white\", \"intent\": \"order\"}"
+    },
+    {
+      "id": "TEST_012",
+      "text": "muslin pink ka kya rate h per meter? qty abhi final nhi h",
+      "expected": {
+        "item": "muslin",
+        "quantity": null,
+        "unit": "m",
+        "color": "pink",
+        "intent": "price_check"
+      },
+      "base_exact_match": false,
+      "finetuned_exact_match": true,
+      "base_raw": "```json\n{\n  \"item\": \"muslin\",\n  \"quantity\": null,\n  \"unit\": \"m\",\n  \"color\": \"pink\",\n  \"intent\": \"price_check\"\n}\n```",
+      "finetuned_raw": "{\"item\": \"muslin\", \"quantity\": null, \"unit\": \"m\", \"color\": \"pink\", \"intent\": \"price_check\"}"
+    },
+    {
+      "id": "TEST_013",
+      "text": "lycra 65 pcs sky blue avbl h toh batao",
+      "expected": {
+        "item": "lycra",
+        "quantity": 65,
+        "unit": "pieces",
+        "color": "sky blue",
+        "intent": "availability_check"
+      },
+      "base_exact_match": false,
+      "finetuned_exact_match": true,
+      "base_raw": "```json\n{\n  \"item\": \"lycra\",\n  \"quantity\": 65,\n  \"unit\": \"pieces\",\n  \"color\": \"sky blue\",\n  \"intent\": \"availability_check\"\n}\n```",
+      "finetuned_raw": "{\"item\": \"lycra\", \"quantity\": 65, \"unit\": \"pieces\", \"color\": \"sky blue\", \"intent\": \"availability_check\"}"
+    },
+    {
+      "id": "TEST_014",
+      "text": "kal jo 2 roll satin bheja tha usme shade thoda alag nikla hai",
+      "expected": {
+        "item": "satin",
+        "quantity": 2,
+        "unit": "rolls",
+        "color": null,
+        "intent": "other"
+      },
+      "base_exact_match": false,
+      "finetuned_exact_match": true,
+      "base_raw": "```json\n{\n  \"item\": \"satin\",\n  \"quantity\": 2,\n  \"unit\": \"roll\",\n  \"color\": \"other\",\n  \"intent\": \"order\"\n}\n```",
+      "finetuned_raw": "{\"item\": \"satin\", \"quantity\": 2, \"unit\": \"rolls\", \"color\": null, \"intent\": \"other\"}"
+    },
+    {
+      "id": "TEST_015",
+      "text": "terry cotton 500 meter chahiye, color koi bhi chalega",
+      "expected": {
+        "item": "terry cotton",
+        "quantity": 500,
+        "unit": "m",
+        "color": null,
+        "intent": "order"
+      },
+      "base_exact_match": false,
+      "finetuned_exact_match": false,
+      "base_raw": "```json\n{\n  \"item\": \"cotton\",\n  \"quantity\": 500,\n  \"unit\": \"m\",\n  \"color\": null,\n  \"intent\": \"order\"\n}\n```",
+      "finetuned_raw": "{\"item\": \"terry cotton\", \"quantity\": 500, \"unit\": \"m\", \"color\": null, \"intent\": \"price_check\"}"
+    },
+    {
+      "id": "TEST_016",
+      "text": "chiffon red aur velvet black dono me se chiffon red 30m ka price batana",
+      "expected": {
+        "item": "chiffon",
+        "quantity": 30,
+        "unit": "m",
+        "color": "red",
+        "intent": "price_check"
+      },
+      "base_exact_match": false,
+      "finetuned_exact_match": true,
+      "base_raw": "```json\n{\n  \"item\": \"chiffon\",\n  \"quantity\": 30,\n  \"unit\": \"m\",\n  \"color\": \"red\",\n  \"intent\": \"price_check\"\n}\n```",
+      "finetuned_raw": "{\"item\": \"chiffon\", \"quantity\": 30, \"unit\": \"m\", \"color\": \"red\", \"intent\": \"price_check\"}"
+    },
+    {
+      "id": "TEST_017",
+      "text": "canvas brown 45.5 kg stock me milega?",
+      "expected": {
+        "item": "canvas",
+        "quantity": 45.5,
+        "unit": "kg",
+        "color": "brown",
+        "intent": "availability_check"
+      },
+      "base_exact_match": false,
+      "finetuned_exact_match": true,
+      "base_raw": "```json\n{\n  \"item\": \"canvas\",\n  \"quantity\": 45.5,\n  \"unit\": \"kg\",\n  \"color\": \"brown\",\n  \"intent\": \"order\"\n}\n```",
+      "finetuned_raw": "{\"item\": \"canvas\", \"quantity\": 45.5, \"unit\": \"kg\", \"color\": \"brown\", \"intent\": \"availability_check\"}"
+    },
+    {
+      "id": "TEST_018",
+      "text": "organza yellow 140 mtrs urgent book kr do kal subah pickup krwaunga",
+      "expected": {
+        "item": "organza",
+        "quantity": 140,
+        "unit": "m",
+        "color": "yellow",
+        "intent": "order"
+      },
+      "base_exact_match": false,
+      "finetuned_exact_match": true,
+      "base_raw": "```json\n{\n  \"item\": \"organza\",\n  \"quantity\": 140,\n  \"unit\": \"m\",\n  \"color\": \"yellow\",\n  \"intent\": \"order\"\n}\n```",
+      "finetuned_raw": "{\"item\": \"organza\", \"quantity\": 140, \"unit\": \"m\", \"color\": \"yellow\", \"intent\": \"order\"}"
+    },
+    {
+      "id": "TEST_019",
+      "text": "coton beige stock check krna aur latest rate bhi whatsapp krna",
+      "expected": {
+        "item": "cotton",
+        "quantity": null,
+        "unit": null,
+        "color": "beige",
+        "intent": "price_check"
+      },
+      "base_exact_match": false,
+      "finetuned_exact_match": false,
+      "base_raw": "```json\n{\n  \"item\": \"cotton\",\n  \"quantity\": null,\n  \"unit\": \"pieces\",\n  \"color\": \"beige\",\n  \"intent\": \"availability_check\"\n}\n```",
+      "finetuned_raw": "{\"item\": \"cotton\", \"quantity\": null, \"unit\": null, \"color\": \"beige\", \"intent\": \"availability_check\"}"
+    },
+    {
+      "id": "TEST_020",
+      "text": "bhai a/c details bhej do balance clear karna h aaj",
+      "expected": {
+        "item": null,
+        "quantity": null,
+        "unit": null,
+        "color": null,
+        "intent": "other"
+      },
+      "base_exact_match": false,
+      "finetuned_exact_match": true,
+      "base_raw": "```json\n{\n  \"item\": null,\n  \"quantity\": null,\n  \"unit\": null,\n  \"color\": null,\n  \"intent\": \"other\"\n}\n```",
+      "finetuned_raw": "{\"item\": null, \"quantity\": null, \"unit\": null, \"color\": null, \"intent\": \"other\"}"
+    }
+  ]
+}

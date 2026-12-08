@@ -1,0 +1,133 @@
+{
+  "total_messages": 200,
+  "human_labeled_total": 50,
+  "synthetic_checked_total": 150,
+  "non_test_total": 180,
+  "leakage_verification": {
+    "leakage_check_passed": true,
+    "text_overlaps": {
+      "train__validation": 0,
+      "train__test": 0,
+      "validation__test": 0
+    },
+    "template_family_overlaps": {
+      "train__validation": 0,
+      "train__test": 0,
+      "validation__test": 0
+    },
+    "id_overlaps": {
+      "train__validation": 0,
+      "train__test": 0,
+      "validation__test": 0
+    }
+  },
+  "splits": {
+    "train": {
+      "count": 140,
+      "unique_template_families": 37,
+      "by_source": {
+        "human_labeled": 26,
+        "synthetic_checked": 114
+      },
+      "by_intent": {
+        "order": 53,
+        "price_check": 39,
+        "availability_check": 30,
+        "other": 18
+      },
+      "by_unit": {
+        "kg": 25,
+        "m": 38,
+        "null": 20,
+        "pieces": 25,
+        "rolls": 32
+      },
+      "null_field_counts": {
+        "item": 10,
+        "quantity": 20,
+        "unit": 20,
+        "color": 27
+      }
+    },
+    "validation": {
+      "count": 40,
+      "unique_template_families": 8,
+      "by_source": {
+        "human_labeled": 4,
+        "synthetic_checked": 36
+      },
+      "by_intent": {
+        "order": 11,
+        "price_check": 13,
+        "availability_check": 10,
+        "other": 6
+      },
+      "by_unit": {
+        "kg": 9,
+        "m": 4,
+        "null": 17,
+        "pieces": 5,
+        "rolls": 5
+      },
+      "null_field_counts": {
+        "item": 6,
+        "quantity": 17,
+        "unit": 17,
+        "color": 17
+      }
+    },
+    "test": {
+      "count": 20,
+      "unique_template_families": 20,
+      "by_source": {
+        "human_labeled": 20
+      },
+      "by_intent": {
+        "order": 6,
+        "price_check": 6,
+        "availability_check": 5,
+        "other": 3
+      },
+      "by_unit": {
+        "kg": 3,
+        "m": 9,
+        "null": 3,
+        "pieces": 2,
+        "rolls": 3
+      },
+      "null_field_counts": {
+        "item": 2,
+        "quantity": 4,
+        "unit": 3,
+        "color": 4
+      }
+    }
+  },
+  "overall": {
+    "count": 200,
+    "unique_template_families": 65,
+    "by_source": {
+      "human_labeled": 50,
+      "synthetic_checked": 150
+    },
+    "by_intent": {
+      "order": 70,
+      "price_check": 58,
+      "availability_check": 45,
+      "other": 27
+    },
+    "by_unit": {
+      "kg": 37,
+      "m": 51,
+      "null": 40,
+      "pieces": 32,
+      "rolls": 40
+    },
+    "null_field_counts": {
+      "item": 18,
+      "quantity": 41,
+      "unit": 40,
+      "color": 48
+    }
+  }
+}
